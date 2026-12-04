@@ -517,8 +517,6 @@ const SignatureForm = (props: SignatureFormProps) => {
 
   useEffect(() => {}, [isInsVis]);
 
-  console.log(errObj);
-
   return (
     <>
       <section className="home-container" ref={formRef}>

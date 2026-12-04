@@ -19,6 +19,8 @@ const Dropdown1 = (props: DropdownProps1) => {
   ]);
 
   const getAllCakeDetails = (option: string) => {
+    const cleanFlav = option.split("+")[0].trimEnd();
+
     if (!props.cakeDetails.length) {
       // If no cake details exist, add the first item
       props.setCakeDetails(
@@ -34,7 +36,7 @@ const Dropdown1 = (props: DropdownProps1) => {
         ) => [
           ...prevState,
           props.ddClass === "sig-flavor" || props.ddClass === "cc-flavor"
-            ? { index: props.index, flavor: option }
+            ? { index: props.index, flavor: cleanFlav }
             : { index: props.index, size: option }
         ]
       );
@@ -68,7 +70,7 @@ const Dropdown1 = (props: DropdownProps1) => {
           const updatedDetails = prevState.map((item, i) => {
             if (i === props.index) {
               // Update the existing item
-              return { ...item, flavor: option };
+              return { ...item, flavor: cleanFlav };
             } else {
               // Return item as is
               return item;
@@ -77,7 +79,7 @@ const Dropdown1 = (props: DropdownProps1) => {
 
           // Add a new item if it doesn't exist
           if (!updatedDetails.find((item) => item.index === props.index)) {
-            updatedDetails.push({ index: props.index, flavor: option });
+            updatedDetails.push({ index: props.index, flavor: cleanFlav });
           }
 
           return updatedDetails;
@@ -224,23 +226,48 @@ const Dropdown1 = (props: DropdownProps1) => {
         props.ddRefs.current[props.index] = el;
       }}
     >
-      {props.menuOptions.map((option: string, index: number) => (
-        <li
-          className={getActiveOption(option)}
-          ref={(el) => (props.optionRefs.current[index] = el)}
-          onClick={() => {
-            props.setActiveIndex((prevState: Record<string, number>) => {
-              return { ...prevState, [`cake${props.index}`]: index };
-            });
-            props.setMenuToggle(null);
+      {props.menuOptions.map((option: string, index: number) =>
+        props.ddClass === "sig-flavor" ? (
+          <li
+            className={getActiveOption(option)}
+            ref={(el) => (props.optionRefs.current[index] = el)}
+            onClick={() => {
+              props.setActiveIndex((prevState: Record<string, number>) => {
+                return { ...prevState, [`cake${props.index}`]: index };
+              });
+              props.setMenuToggle(null);
 
-            getAllCakeDetails(option);
-          }}
-          key={`${option}-${index}`}
-        >
-          {option}
-        </li>
-      ))}
+              getAllCakeDetails(option);
+            }}
+            key={`${option}-${index}`}
+          >
+            {option.split("+")[0].trimEnd()}
+            {+option.substring(option.indexOf("+") + 1).replace("$", "") >
+              0 && (
+              <span className="addCost">
+                {"+"}
+                {option.substring(option.indexOf("+") + 1)}
+              </span>
+            )}
+          </li>
+        ) : (
+          <li
+            className={getActiveOption(option)}
+            ref={(el) => (props.optionRefs.current[index] = el)}
+            onClick={() => {
+              props.setActiveIndex((prevState: Record<string, number>) => {
+                return { ...prevState, [`cake${props.index}`]: index };
+              });
+              props.setMenuToggle(null);
+
+              getAllCakeDetails(option);
+            }}
+            key={`${option}-${index}`}
+          >
+            {option}
+          </li>
+        )
+      )}
     </ul>
   );
 };

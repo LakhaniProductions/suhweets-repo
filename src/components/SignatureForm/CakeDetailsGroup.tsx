@@ -21,112 +21,122 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
   const [activeSizeIndex, setActiveSizeIndex] = useState({});
   const [activeDesignIndex, setActiveDesignIndex] = useState({});
   const [showOrders, setShowOrders] = useState<boolean>(true);
+  const [addDisplay, setAddDisplay] = useState<Array<string>>([]);
+  const [slctdSize, setSlctdSize] = useState<any>();
+  const [cardsActImgs, setCardsActImgs] = useState<
+    Array<Record<string, string | number>>
+  >([]);
 
   const flavorDetails = [
     {
       flav: "Vanilla Dream",
       p: "Moist vanilla cake paired with smooth vanilla buttercream.",
-
-      category: "classic"
+      add6: 0,
+      add8: 12,
+      add10: 0
     },
     {
       flav: "Red Velvet",
       p: "Rich red velvet cake with a creamy vanilla cream cheese frosting.",
-
-      category: "classic"
+      add6: 5,
+      add8: 10,
+      add10: 22
     },
     {
       flav: `Cookies & Cream`,
       p: "Choice of chocolate or vanilla cake with cookies & cream buttercream.",
-
-      category: "classic"
+      add6: 10,
+      add8: 12,
+      add10: 21
     },
     {
       flav: "Chocolate & Vanilla",
       p: "Decadent chocolate cake frosted with vanilla buttercream.",
-
-      category: "classic"
+      add6: 0,
+      add8: 12,
+      add10: 23
     },
     {
       flav: "Funfetti",
       p: "Funfetti cake with your choice of vanilla or strawberry buttercream.",
-
-      category: "classic"
+      add6: 0,
+      add8: 12,
+      add10: 20
     },
     {
       flav: "Strawberry Delight",
       p: "Strawberry cake layered with strawberry cream cheese frosting.",
-
-      category: "classic"
+      add6: 10,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Double Chocolate",
       p: "Chocolate cake filled with rich chocolate buttercream.",
-
-      category: "classic"
+      add6: 10,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Lemon Raspberry",
       p: "Lemon cake with raspberry compote and vanilla buttercream.",
-
-      category: "specialty"
+      add6: 0,
+      add8: 12,
+      add10: 20
     },
     {
       flav: "Spiced Carrot",
       p: "Carrot cake with vanilla cream cheese frosting and a touch of dulce de leche.",
-
-      category: "specialty"
+      add6: 10,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Almond Raspberry",
       p: "Almond cake with raspberry compote and almond butter cream",
-
-      category: "specialty"
+      add6: 3,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Cookie Butter",
       p: "Cinnamon cake with Biscoff cream cheese frosting.",
-
-      category: "specialty"
+      add6: 10,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Hazelnut Dream",
       p: "Vanilla or chocolate cake filled with Nutella ganache and dulce de leche",
-
-      category: "specialty"
+      add6: 10,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Berries & Cream",
       p: "Vanilla cake layered with a mixed berry compote and vanilla buttercream",
-
-      category: "specialty"
+      add6: 5,
+      add8: 12,
+      add10: 25
     },
     {
       flav: "Strawberry Shortcake",
       p: "Vanilla cake with strawberry compote and vanilla buttercream",
-
-      category: "specialty"
+      add6: 7,
+      add8: 13,
+      add10: 25
     },
     {
       flav: "Chocolate Indulgence",
       p: "Chocolate cake filled with chocolate ganache and chocolate buttercream",
-
-      category: "specialty"
+      add6: 0,
+      add8: 14,
+      add10: 25
     }
   ];
 
-  const cakeFlavors = flavorDetails.map((item) => item.flav);
-
   const sizeOptions = ["6 Inch", "8 Inch", "10 Inch"];
   const designContent = DESIGN_CONT;
-  // const designOptions = [
-  //   "Option A",
-  //   "Option B",
-  //   "Option C",
-  //   "Option D",
-  //   "Option E"
-  // ];
-  console.log(designContent);
   const designOptions = designContent.map((item) =>
     item.flav
       .split(" ")
@@ -164,35 +174,112 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     }
   };
 
-  const PRICE_LIST: Record<string, Record<string, number>> = {
-    classic: { "6 Inch": 60, "8 Inch": 90, "10 Inch": 110 },
-    specialty: { "6 Inch": 65, "8 Inch": 95, "10 Inch": 115 }
+  const basePrc: Record<string, number> = {
+    "6": 100,
+    "8": 120,
+    "10": 140
+  };
+
+  const getAddCost = () => {
+    if (slctdSize) {
+      // Extract only numbers from the string
+      const sizeNum = slctdSize.replace(/\D/g, "");
+
+      // Loop through flavor details to find additional cost
+      const updatedDisplay = flavorDetails.map(
+        (item: Record<string, string | number>) => {
+          return `${item.flav} +$${item[`add${sizeNum}`]}`;
+        }
+      );
+      setAddDisplay(updatedDisplay);
+    } else {
+      setAddDisplay([]);
+    }
   };
 
   const getCakePrice = (i: number): number => {
     const cake = props.cakeDetails[i];
     if (!cake?.flavor || !cake?.size) return 0;
+    const cakeSize = cake.size.replace(/\D/g, "");
+    const basePrice = basePrc[cakeSize];
 
-    // Find the category from signatureContent
-    const flavorInfo = flavorDetails.find((item) => item.flav === cake.flavor);
-    const category: string = flavorInfo!.category;
+    //find details of selected flavor
+    const flavInfo: Record<string, string | number> | undefined =
+      flavorDetails.find(
+        (item) => item.flav.toLowerCase() === cake.flavor.toLowerCase()
+      );
+    //depending on the selected size,get correct additional price
 
-    // Look up the price based on category and size
-    return PRICE_LIST[category]?.[cake.size] ?? 0;
+    const addCost = flavInfo![`add${cakeSize}`];
+    // add additional to baseprice
+    const preTax = +basePrice + +addCost;
+    //add tax for final price
+    const taxAmt = preTax * 0.01;
+    const finalPrice: number = (preTax || 0) + (taxAmt || 0);
+
+    return finalPrice.toFixed(2);
   };
   const getErrors = () => {
     const hasErrors = props.errObj.some((item) => item.flavErr || item.sizeErr);
 
     return hasErrors;
   };
+
   const getCardImg = (i: number) => {
-    if (props.cakeDetails[i] && props.cakeDetails[i].design) {
-      return designImages.find((img) =>
-        img.includes(
-          props.cakeDetails[i]!.design.replace(" ", "_").toLowerCase()
-        )
-      );
+    if (!props.cakeDetails[i]) return;
+    const currDes = props.cakeDetails[i].design;
+    if (!currDes) return undefined;
+    // Find the saved state for this specific card
+    const savedCard = cardsActImgs.find((item) => item.card === i);
+
+    // Use the clicked image ONLY if it exists AND matches the current design
+    if (savedCard?.clicked && savedCard.design === currDes) {
+      return savedCard.clicked as string;
     }
+
+    // Otherwise, fall back to the default image for the current design
+    return designImages.find((img) =>
+      img.includes(currDes.replaceAll(" ", "_").toLowerCase())
+    );
+  };
+
+  const getClickedImg = (img: string, i: number) => {
+    const fullImg = img.replace("_thumb", "");
+    const currDes = props.cakeDetails[i].design;
+
+    setCardsActImgs((prevState) => {
+      const cardExists = prevState.some((item) => item.card === i);
+
+      if (cardExists) {
+        // Update only the matching card, keeping all other cards intact
+        return prevState.map((item) =>
+          item.card === i
+            ? { ...item, clicked: fullImg, design: currDes }
+            : item
+        );
+      }
+
+      // Add a new entry if this card hasn't been clicked yet
+      return [...prevState, { card: i, clicked: fullImg, design: currDes }];
+    });
+  };
+
+  const getThumbImg = (i: number) => {
+    const design = props.cakeDetails[i]?.design;
+    if (!design) return null;
+
+    const formattedDesign = design.replaceAll(" ", "_").toLowerCase();
+
+    return designImages
+      .filter((img) => img.includes(formattedDesign) && img.includes("thumb"))
+      .map((img, idx) => (
+        <img
+          onClick={() => getClickedImg(img, i)}
+          key={`${img}-${idx}`}
+          src={img}
+          alt={`${design} thumbnail`}
+        />
+      ));
   };
 
   useEffect(() => {
@@ -210,16 +297,22 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
   }, []);
 
   useEffect(() => {
-    console.log(props.cakeDetails);
-  }, [props.cakeDetails]);
-
-  useEffect(() => {
     setActiveDesignIndex(dfltDesignOpt);
   }, []);
 
   useEffect(() => {
     !showOrders && setShowOrders(!showOrders);
   }, [props.cakeOrderCountArr]);
+
+  useEffect(() => {
+    getAddCost();
+  }, [slctdSize]);
+
+  useEffect(() => {
+    props.cakeDetails.map((_, i: number) => {
+      setSlctdSize(props.cakeDetails[i]?.size);
+    });
+  }, [props.cakeDetails]);
 
   return (
     <div className={showOrders ? "cake-orders mb-6" : "cake-orders mb-120"}>
@@ -284,7 +377,6 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                       {props.cakeDetails.length && (
                         <span>{`$${getCakePrice(i)}`}</span>
                       )}
-                      {props.cakeDetails.length && <span>+ tax</span>}
                     </div>
                     <div className="edit-group">
                       <span
@@ -347,13 +439,17 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                         ""
                       )}
 
-                      <p>
-                        <span>
-                          <strong>Inscription: </strong>
-                        </span>
-                        {props.cakeDetails[i]?.inscription &&
-                          `${props.cakeDetails[i]?.inscription}`}
-                      </p>
+                      {props.cakeDetails[i]?.inscription ? (
+                        <p>
+                          <span>
+                            <strong>Inscription: </strong>
+                          </span>
+                          {props.cakeDetails[i]?.inscription &&
+                            `${props.cakeDetails[i]?.inscription}`}
+                        </p>
+                      ) : (
+                        ""
+                      )}
                     </div>
                   </div>
                 )}
@@ -364,7 +460,10 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
             {i === props.editIconIndex && (
               <div className="order-card">
-                <img src={getCardImg(i)}></img>
+                <div className="sig-gal">
+                  <img src={getCardImg(i)}></img>
+                  <div className="sig-thumbs">{getThumbImg(i)}</div>
+                </div>
                 <div className="cake-details" key={`details-${i}`}>
                   <div className="design-box">
                     <SelectBtn
@@ -400,54 +499,6 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                           setActiveIndex={setActiveDesignIndex}
                           optionRefs={designOptionRefs}
                           ddClass={"sig-design"}
-                          setCakeDetails={props.setCakeDetails}
-                          cakeDetails={props.cakeDetails}
-                        />
-                      </>
-                    )}
-                  </div>
-                  <div className="flav-box" key={`flavbox-${i}`}>
-                    <SelectBtn
-                      err={props.errObj}
-                      cakeDetails={props.cakeDetails}
-                      refs={props.flavSelectRefs}
-                      index={i}
-                      menuToggle={flavMenuToggle}
-                      setMenuToggle={setFlavMenuToggle}
-                      defaultVal={"Cake Flavor*"}
-                    />
-
-                    {props.errObj.length && props.errObj[i]?.flavErr ? (
-                      <div className="error-group">
-                        <p className="msg">
-                          {"Please select your cake flavor"}
-                        </p>
-                      </div>
-                    ) : (
-                      <p
-                        className={
-                          props.cakeDetails[i]?.flavor
-                            ? "dd-label"
-                            : " dd-label dd-label-hidden"
-                        }
-                      >
-                        {"Cake Flavor*"}
-                      </p>
-                    )}
-
-                    {flavMenuToggle === i && (
-                      <>
-                        <Dropdown1
-                          index={i}
-                          selectRefs={props.flavSelectRefs}
-                          ddRefs={flavDDRefs}
-                          menuToggle={flavMenuToggle}
-                          setMenuToggle={setFlavMenuToggle}
-                          menuOptions={cakeFlavors}
-                          activeIndex={activeFlavIndex}
-                          setActiveIndex={setActiveFlavIndex}
-                          optionRefs={flavOptionRefs}
-                          ddClass={"sig-flavor"}
                           setCakeDetails={props.setCakeDetails}
                           cakeDetails={props.cakeDetails}
                         />
@@ -500,6 +551,63 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                       </>
                     )}
                   </div>
+
+                  <div
+                    className={
+                      props.cakeDetails[i]?.size
+                        ? `flav-box`
+                        : `flav-box dis-flav`
+                    }
+                    key={`flavbox-${i}`}
+                  >
+                    <SelectBtn
+                      err={props.errObj}
+                      cakeDetails={props.cakeDetails}
+                      refs={props.flavSelectRefs}
+                      index={i}
+                      menuToggle={flavMenuToggle}
+                      setMenuToggle={setFlavMenuToggle}
+                      defaultVal={"Cake Flavor*"}
+                    />
+
+                    {props.errObj.length && props.errObj[i]?.flavErr ? (
+                      <div className="error-group">
+                        <p className="msg">
+                          {"Please select your cake flavor"}
+                        </p>
+                      </div>
+                    ) : (
+                      <p
+                        className={
+                          props.cakeDetails[i]?.flavor
+                            ? "dd-label"
+                            : " dd-label dd-label-hidden"
+                        }
+                      >
+                        {"Cake Flavor*"}
+                      </p>
+                    )}
+
+                    {flavMenuToggle === i && (
+                      <>
+                        <Dropdown1
+                          index={i}
+                          selectRefs={props.flavSelectRefs}
+                          ddRefs={flavDDRefs}
+                          menuToggle={flavMenuToggle}
+                          setMenuToggle={setFlavMenuToggle}
+                          menuOptions={addDisplay}
+                          activeIndex={activeFlavIndex}
+                          setActiveIndex={setActiveFlavIndex}
+                          optionRefs={flavOptionRefs}
+                          ddClass={"sig-flavor"}
+                          setCakeDetails={props.setCakeDetails}
+                          cakeDetails={props.cakeDetails}
+                        />
+                      </>
+                    )}
+                  </div>
+
                   <div className="input-label-box inscription-label">
                     <input
                       type="text"

@@ -92,21 +92,56 @@
 }
 
 .cake-details {
-  padding: 4.8rem;
+  padding: 3.6rem 7.2rem 3.6rem 7.2rem;
+  width: 59.5%;
+  height: max-content;
 }
 
 .order-card {
   display: flex;
-  /* column-gap: 7.2rem; */
-  background-color: #abeeff59;
-  padding: 4.8rem;
+  box-shadow: 4px 8px 20px 0.1px #485d644a;
   margin: 2.4rem;
+  border-radius: 40px;
+  background-color: #abeeff59;
+}
+
+.sig-gal {
+  width: 40.5%;
+}
+
+.sig-thumbs {
+  display: flex;
+  margin: 1.2rem 0;
+  column-gap: 1.2rem;
+  justify-content: center;
+}
+
+.order-card img {
+  border-radius: 25px 0 0 0px;
+  width: 100%;
+  /* height: 100%; */
+}
+
+.order-card .sig-thumbs img {
+  max-width: 7.5rem;
+  border-radius: 0;
 }
 
 .design-box,
 .size-box,
 .flav-box {
   width: 100%;
+}
+
+.flav-box.dis-flav {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.flav-box.dis-flav .dd-btn {
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .cc-flav-box,
@@ -123,6 +158,12 @@
 }
 .cc-flav-slct {
   width: 90%;
+}
+
+.addCost {
+  font-size: 2.5rem;
+  margin-left: 1.2rem;
+  color: #006881;
 }
 
 .input-label-box {
@@ -145,7 +186,7 @@
 
 .form-sec-head {
   font-size: 2.3rem;
-  margin-bottom: 4.8rem;
+  margin-bottom: 2.4rem;
   font-family: "fjalla one", sans-serif;
   text-transform: uppercase;
 }
@@ -300,7 +341,7 @@ span.active-opt {
 .cake-heading {
   display: flex;
   align-items: flex-end;
-  margin-bottom: 3.6rem;
+  margin: 2.4rem 1.2rem;
   justify-content: space-between;
   border-bottom: 0.3rem solid black;
   padding: 0 1.2rem 1.2rem 1.2rem;
@@ -425,18 +466,38 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background: transparent;
 }
 
-@media (max-width: 1890px) {
-  .signature-form .sticky-div {
-    width: 28%;
-  }
+.signature-form {
+  column-gap: 2.4rem;
+}
 
+@media (max-width: 1890px) {
   .form-panel.sig-form-panel {
     width: 70%;
   }
+}
+
+@media (max-width: 1810px) {
+  /* .cake-details {
+    width: 48%;
+  }
+
+  .order-card img {
+    width: 52%;
+  } */
   .signature-form {
-    column-gap: 8rem;
+    column-gap: 2.4rem;
   }
 }
+
+/* @media (max-width: 1760px) {
+  .cake-details {
+    width: 45%;
+  }
+
+  .order-card img {
+    width: 55%;
+  }
+} */
 
 @media (max-width: 1660px) {
   .signature-form .sticky-div {
@@ -469,6 +530,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .form-panel.sig-form-panel {
     width: 100%;
   }
+
   .ins-col {
     margin-top: 16.5rem;
   }
