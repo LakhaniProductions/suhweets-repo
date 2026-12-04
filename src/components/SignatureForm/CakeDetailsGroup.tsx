@@ -217,7 +217,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     const taxAmt = preTax * 0.01;
     const finalPrice: number = (preTax || 0) + (taxAmt || 0);
 
-    return finalPrice.toFixed(2);
+    return +finalPrice.toFixed(2);
   };
   const getErrors = () => {
     const hasErrors = props.errObj.some((item) => item.flavErr || item.sizeErr);
