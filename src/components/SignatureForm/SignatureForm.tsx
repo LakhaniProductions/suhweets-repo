@@ -108,14 +108,7 @@ const SignatureForm = (props: SignatureFormProps) => {
   //   }
   // };
 
-  const bcrumbData: any = [
-    // { url: "/", linkText: "Home" },
-    // {
-    //   url: "/signature-cakes/6-inch",
-    //   linkText: "Signature cakes"
-    // },
-    // { url: "", linkText: "Order form" }
-  ];
+  const bcrumbData: any = [];
   const instructions = [
     "Instructions",
     "1.) Please fill out the order form.",
