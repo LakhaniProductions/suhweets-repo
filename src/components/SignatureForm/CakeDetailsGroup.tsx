@@ -234,10 +234,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
     // Use the clicked image ONLY if it exists AND matches the current design
     if (savedCard?.clicked && savedCard.design === currDes) {
-      console.log(
-        savedCard.clicked.toString().replace(/-[^.]+(?=\.[^.]+$)/, "")
-      );
-      return String(savedCard.clicked).replace(/-[^.]+(?=\.[^.]+$)/, "");
+      return savedCard.clicked as string;
     }
 
     // Otherwise, fall back to the default image for the current design
