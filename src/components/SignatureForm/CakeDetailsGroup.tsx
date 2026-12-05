@@ -149,11 +149,22 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     (item) => item.toLowerCase() === selectedOpt
   );
 
-  const designImages = Object.values(
-    import.meta.glob("../../img/signaturecakes/design/*.{png,jpg,jpeg}", {
-      eager: true,
-      as: "url"
-    })
+  // const designImages = Object.values(
+  //   import.meta.glob("../../img/signaturecakes/design/*.{png,jpg,jpeg}", {
+  //     eager: true,
+  //     as: "url"
+  //   })
+  // );
+
+  const modules = import.meta.glob(
+    "/public/signaturecakes/design/*.{png,jpg,jpeg,svg}",
+    {
+      eager: true
+    }
+  );
+
+  const imageUrls = Object.keys(modules).map((path) =>
+    path.replace("/public", "")
   );
 
   const removeCake = (i: number) => {
@@ -238,7 +249,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     }
 
     // Otherwise, fall back to the default image for the current design
-    return designImages.find((img) =>
+    return imageUrls.find((img) =>
       img.includes(currDes.replaceAll(" ", "_").toLowerCase())
     );
   };
@@ -270,7 +281,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
     const formattedDesign = design.replaceAll(" ", "_").toLowerCase();
 
-    return designImages
+    return imageUrls
       .filter((img) => img.includes(formattedDesign) && img.includes("thumb"))
       .map((img, idx) => (
         <img
