@@ -176,6 +176,9 @@ const SignatureContent = (props: SignatureContentProps) => {
           {location.pathname.includes("/signature-cakes") && (
             <div className="flavors-box">
               {signatureContent
+                .filter(
+                  (item: Record<string, any>) => !/(thumb|\d)/i.test(item.flav)
+                )
                 .sort((a, b) => {
                   if (a.flav < b.flav) {
                     return -1;

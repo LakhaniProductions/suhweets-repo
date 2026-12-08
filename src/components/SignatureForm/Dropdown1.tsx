@@ -134,7 +134,9 @@ const Dropdown1 = (props: DropdownProps1) => {
         ? `size-opt act-${props.ddClass}`
         : "size-opt";
     } else if (props.ddClass.includes("flavor")) {
-      return props.cakeDetails[props.index]?.flavor === option
+      const selectedVal = option?.split("+")[0] ?? "";
+      return selectedVal &&
+        props.cakeDetails[props.index]?.flavor?.includes(selectedVal.trim())
         ? `size-opt act-${props.ddClass}`
         : "size-opt";
     } else if (props.ddClass.includes("size")) {

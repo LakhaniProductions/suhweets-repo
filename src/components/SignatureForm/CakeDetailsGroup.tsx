@@ -137,24 +137,19 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
   const sizeOptions = ["6 Inch", "8 Inch", "10 Inch"];
   const designContent = DESIGN_CONT;
-  const designOptions = designContent.map((item) =>
-    item.flav
-      .split(" ")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ")
-  );
+  const designOptions = designContent
+    .filter((item) => !/(thumb|\d)/i.test(item.flav))
+    .map((item) =>
+      item.flav
+        .split(" ")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ")
+    );
 
   const { selectedOpt } = useParams();
   const dfltDesignOpt = designOptions.findIndex(
     (item) => item.toLowerCase() === selectedOpt
   );
-
-  // const designImages = Object.values(
-  //   import.meta.glob("../../img/signaturecakes/design/*.{png,jpg,jpeg}", {
-  //     eager: true,
-  //     as: "url"
-  //   })
-  // );
 
   const modules = import.meta.glob(
     "/public/signaturecakes/design/*.{png,jpg,jpeg,svg}",
@@ -276,6 +271,18 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     });
   };
 
+  const actThumb = (cardIndex: number, thmbImg: string) => {
+    const isActive = cardsActImgs.some(
+      (item) =>
+        item.card === cardIndex &&
+        String(item.clicked).replace(
+          /_((?:\d+_)?)(?=[^_/]*\.\w+$)/,
+          "_thumb_$1"
+        ) === thmbImg
+    );
+    return isActive ? "act-thumb" : "";
+  };
+
   const getThumbImg = (i: number) => {
     const design = props.cakeDetails[i]?.design;
     if (!design) return null;
@@ -284,10 +291,13 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
     return imageUrls
       .filter((img) => img.includes(formattedDesign) && img.includes("thumb"))
-      .map((img, idx) => (
+      .map((img, thmbIdx) => (
         <img
-          onClick={() => getClickedImg(img, i)}
-          key={`${img}-${idx}`}
+          className={actThumb(i, img)}
+          onClick={() => {
+            getClickedImg(img, i);
+          }}
+          key={`${img}-${thmbIdx}`}
           src={img}
           alt={`${design} thumbnail`}
         />
