@@ -250,7 +250,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     );
   };
 
-  const getClickedImg = (img: string, i: number) => {
+  const getClickedImg = (img: string, i: number, thmbIdx: number) => {
     const fullImg = img.replace("_thumb", "");
     const currDes = props.cakeDetails[i].design;
 
@@ -259,26 +259,29 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
       if (cardExists) {
         // Update only the matching card, keeping all other cards intact
-        return prevState.map((item) =>
+        return prevState.map((item, i) =>
           item.card === i
-            ? { ...item, clicked: fullImg, design: currDes }
+            ? {
+                ...item,
+                clicked: fullImg,
+                design: currDes,
+                clickedIdx: thmbIdx
+              }
             : item
         );
       }
 
       // Add a new entry if this card hasn't been clicked yet
-      return [...prevState, { card: i, clicked: fullImg, design: currDes }];
+      return [
+        ...prevState,
+        { card: i, clicked: fullImg, design: currDes, clickedIdx: thmbIdx }
+      ];
     });
   };
 
-  const actThumb = (cardIndex: number, thmbImg: string) => {
+  const actThumb = (cardIndex: number, thmbIdx: number) => {
     const isActive = cardsActImgs.some(
-      (item) =>
-        item.card === cardIndex &&
-        String(item.clicked).replace(
-          /_((?:\d+_)?)(?=[^_/]*\.\w+$)/,
-          "_thumb_$1"
-        ) === thmbImg
+      (item) => item.card === cardIndex && item.clickedIdx === thmbIdx
     );
     return isActive ? "act-thumb" : "";
   };
@@ -293,9 +296,9 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
       .filter((img) => img.includes(formattedDesign) && img.includes("thumb"))
       .map((img, thmbIdx) => (
         <img
-          className={actThumb(i, img)}
+          className={actThumb(i, thmbIdx)}
           onClick={() => {
-            getClickedImg(img, i);
+            getClickedImg(img, i, thmbIdx);
           }}
           key={`${img}-${thmbIdx}`}
           src={img}
@@ -334,6 +337,31 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     props.cakeDetails.map((_, i: number) => {
       setSlctdSize(props.cakeDetails[i]?.size);
     });
+
+    setCardsActImgs((prevCards) =>
+      props.cakeDetails.map((item, cardIdx) => {
+        const existingCard = prevCards.find(
+          (tmbDetails) => tmbDetails.card === cardIdx
+        );
+
+        // 1. Existing card & design hasn't changed -> keep its current state
+        if (
+          existingCard &&
+          String(existingCard.design).toLowerCase() ===
+            item.design.toLowerCase()
+        ) {
+          return existingCard;
+        }
+
+        // 2. Page load, design changed, OR new card added -> default clickedIdx to 0
+        return {
+          card: cardIdx,
+          clicked: "",
+          design: item.design,
+          clickedIdx: 0
+        };
+      })
+    );
   }, [props.cakeDetails]);
 
   return (

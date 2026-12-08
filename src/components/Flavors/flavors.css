@@ -4,13 +4,15 @@
   width: calc(100% - 9.6rem);
   align-self: center;
   justify-content: center;
-  display: flex;
+
   position: relative;
   margin: 4.8rem;
 }
 .flavors-container {
   max-width: 75%;
   width: 100%;
+  display: flex;
+  flex-direction: row;
 }
 
 .flavors-content .sticky-div {
@@ -37,17 +39,6 @@
   column-gap: 2.4rem;
 }
 
-.classic-flavors {
-  margin-bottom: 9.6rem;
-  scroll-margin-top: 10rem;
-}
-
-.specialty-flavors {
-  scroll-margin-top: 15rem;
-  /* scroll-margin-top: 320rem; */
-  margin-bottom: 9.6rem;
-}
-
 .daily {
   scroll-margin-top: 10rem;
 }
@@ -58,13 +49,34 @@
 
 .flavor-card {
   width: 32%;
-  margin-right: 2.4rem;
   display: flex;
   flex-direction: column;
 }
 
-.flavor-card:nth-child(3n) {
-  margin-right: 0;
+.flavor-info-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 2.4rem;
+  background-color: rgba(171, 238, 255, 0.35);
+  border-radius: 3rem;
+}
+
+.flavor-card h3 {
+  font-family: "fjalla one", sans-serif;
+  text-transform: uppercase;
+  /* margin-top: 3.6rem; */
+  font-size: 2.3rem;
+  color: #526166;
+}
+.flavor-card p {
+  font-size: 2.1rem;
+  font-family: raleway;
+  padding: 1.2rem 0;
+  color: #526166;
+  line-height: 1.5;
+  border-top: 0.4rem solid #526166;
+  margin-top: 1.2rem;
 }
 
 .fav-img {
@@ -82,11 +94,6 @@
   text-align: center;
   align-self: center;
 }
-.flavor-card p {
-  font-size: 1.8rem;
-  text-align: center;
-  padding: 0 2.4rem;
-}
 
 .lazy-img {
   background-size: contain;
@@ -96,12 +103,20 @@
   position: absolute;
 }
 
-/* @media (max-width: 2016px) {
-  .flavors-content {
-    margin: 0;
-    padding: 0 4.8rem;
+@media (max-width: 1850px) {
+  .flavor-card h3 {
+    font-size: 2.1rem;
   }
-} */
+  .flavor-card p {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 1695px) {
+  .flavor-card {
+    width: 31.5%;
+  }
+}
 
 @media (max-width: 1660px) {
   .flavors-content {
@@ -117,10 +132,28 @@
   }
 }
 
+@media (max-width: 1265px) {
+  .flavor-card {
+    width: 48.5%;
+  }
+}
+
 @media (max-width: 890px) {
   .flavors-content {
     width: calc(100% - 4.8rem);
     margin: 0 2.4rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .flavor-card {
+    width: 47%;
+  }
+}
+
+@media (max-width: 790px) {
+  .flavor-card {
+    width: 100%;
   }
 }
 

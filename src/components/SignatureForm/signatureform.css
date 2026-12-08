@@ -556,6 +556,46 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+@media (max-width: 1170px) {
+  .order-card {
+    flex-direction: column;
+  }
+  .sig-gal {
+    width: 100%;
+    display: flex;
+  }
+
+  .order-card img {
+    width: 75%;
+  }
+  .sig-thumbs {
+    flex-direction: column;
+    margin: 0 2.4rem;
+    column-gap: unset;
+    row-gap: 1.2rem;
+    width: 25%;
+    align-items: flex-start;
+    align-items: center;
+  }
+
+  .order-card .sig-thumbs .act-thumb {
+    max-width: 15rem;
+    width: 100%;
+    opacity: 1;
+    cursor: default;
+  }
+
+  .order-card .sig-thumbs img {
+    height: unset;
+    max-width: 7.5rem;
+    width: 100%;
+  }
+  .cake-details {
+    width: 100%;
+    padding: 4.8rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .details-box {
     column-gap: 7.4rem;
@@ -573,12 +613,55 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     font-size: 2.3rem;
   }
 }
+
+@media (max-width: 900px) {
+  .sig-gal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .order-card img {
+    width: calc(100% - 9.6rem);
+    margin: 4.8rem;
+  }
+  .sig-thumbs {
+    flex-direction: row;
+    column-gap: 1.2rem;
+    row-gap: unset;
+    width: calc(100% - 4.8rem);
+  }
+
+  .order-card .sig-thumbs .act-thumb {
+    width: 7.5rem;
+    opacity: 1;
+    cursor: default;
+  }
+
+  .order-card .sig-thumbs img {
+    height: unset;
+    width: 6rem;
+  }
+  .cake-details {
+    width: 100%;
+    padding: 2.4rem;
+  }
+}
 @media (max-width: 825px) {
   .dd-btn {
     font-size: 2.8rem;
   }
 }
 
+@media (max-width: 800px) {
+  .order-card {
+    margin: 2.4rem 0;
+  }
+  .order-card img {
+    width: calc(100% - 4.8rem);
+    margin: 2.4rem;
+  }
+}
 @media (max-width: 660px) {
   .signature-event-details {
     flex-direction: column;
@@ -600,6 +683,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+@media (max-width: 600px) {
+  .order-card img {
+    width: 100%;
+    margin: 0 0 2.4rem 0;
+    border-radius: 25px 25px 0 0;
+  }
+}
 @media (max-width: 500px) {
   .price-box span:nth-of-type(1) {
     font-family: "raleway";
@@ -685,6 +775,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     font-size: 2.3rem;
   }
 
+  .addCost {
+    font-size: 1.8rem;
+  }
+
   .form-panel.sig-form-panel {
     width: 95%;
   }
@@ -757,6 +851,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+@media (max-width: 360px) {
+  .dropdown li {
+    font-size: 2rem;
+  }
+
+  .addCost {
+    font-size: 1.6rem;
+  }
+}
 @media (max-width: 350px) {
   .cake-heading {
     flex-direction: column;
