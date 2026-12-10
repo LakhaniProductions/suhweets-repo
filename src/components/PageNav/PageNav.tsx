@@ -37,10 +37,6 @@ const PageNav = (props: PageNavProps) => {
       navigate(`/flavors/${cleanParam.replace(" ", "-").toLowerCase()}`);
     } else if (location.pathname.includes("/custom-cakes")) {
       navigate(`/custom-cakes/${cleanParam.toLowerCase()}`);
-    } else if (location.pathname.includes("cupcakes")) {
-      cleanParam.toLowerCase().includes("available")
-        ? navigate("/cupcakes/daily")
-        : navigate("/cupcakes/pre-order");
     } else {
       navigate(`/signature-cakes/${size?.replace(`"`, "-inch")}`);
     }

@@ -547,7 +547,7 @@ const SignatureForm = (props: SignatureFormProps) => {
                 >
                   <h2 className="form-sec-head">Order details</h2>
 
-                  {location.pathname === "/cupcake-form" ? (
+                  {location.pathname.includes("/cupcake-form") ? (
                     <CupcakeDetailsGroup
                       cakeOrderCountArr={cakeOrderCountArr}
                       setCakeOrderCountArr={setCakeOrderCountArr}

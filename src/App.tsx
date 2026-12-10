@@ -49,7 +49,7 @@ function App() {
         />
 
         <Route
-          path="/cupcakes/:selectedMenuItem"
+          path="/cupcakes/"
           element={<Cupcakes setMenuFade={setMenuFade} menuFade={menuFade} />}
         />
 
@@ -84,7 +84,7 @@ function App() {
         />
 
         <Route
-          path="/cupcake-form"
+          path="/cupcake-form/:selectedOpt?"
           element={
             <SignatureForm setMenuFade={setMenuFade} menuFade={menuFade} />
           }

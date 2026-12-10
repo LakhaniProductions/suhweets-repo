@@ -147,9 +147,6 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     );
 
   const { selectedOpt } = useParams();
-  const dfltDesignOpt = designOptions.findIndex(
-    (item) => item.toLowerCase() === selectedOpt
-  );
 
   const modules = import.meta.glob(
     "/public/signaturecakes/design/*.{png,jpg,jpeg,svg}",
@@ -319,10 +316,6 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
       return [...prevState, { index: 0, design: slctdDesString }];
     });
-  }, []);
-
-  useEffect(() => {
-    setActiveDesignIndex(dfltDesignOpt);
   }, []);
 
   useEffect(() => {
@@ -510,7 +503,7 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
             {i === props.editIconIndex && (
               <div className="order-card">
-                <div className="sig-gal">
+                <div className="ord-crd-gal">
                   <img src={getCardImg(i)}></img>
                   <div className="sig-thumbs">{getThumbImg(i)}</div>
                 </div>
@@ -525,17 +518,16 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                       setMenuToggle={setDesignMenuToggle}
                       defaultVal={"Cake Design*"}
                     />
-                    {
-                      <p
-                        className={
-                          props.cakeDetails[i]?.design
-                            ? "dd-label"
-                            : " dd-label dd-label-hidden"
-                        }
-                      >
-                        {"Cake Design*"}
-                      </p>
-                    }
+                    <p
+                      className={
+                        props.cakeDetails[i]?.design
+                          ? "dd-label"
+                          : " dd-label dd-label-hidden"
+                      }
+                    >
+                      {"Cake Design*"}
+                    </p>
+
                     {designMenuToggle === i && (
                       <>
                         <Dropdown1

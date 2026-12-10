@@ -1,9 +1,22 @@
 import { CakeDetailsGroupProps } from "../SignatureForm/CakeDetailsGroup.type";
 import SelectBtn from "../SignatureForm/SelectBtn";
 import Dropdown1 from "../SignatureForm/Dropdown1";
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { CC_CONT } from "../../shared/constants/constants";
+import { useParams } from "react-router-dom";
 
 const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
+  const { selectedOpt } = useParams();
+  const cupcakeContent = CC_CONT;
+
+  const modules = import.meta.glob("/public/cupcakes/*.{png,jpg,jpeg,svg}", {
+    eager: true
+  });
+
+  const imageUrls = Object.keys(modules).map((path) =>
+    path.replace("/public", "")
+  );
+
   const flavDDRefs = useRef<Array<HTMLElement | null>>([]);
   const flavOptionRefs = useRef<Array<HTMLElement | null>>([]);
   const [flavMenuToggle, setFlavMenuToggle] = useState<null | number>(null);
@@ -14,21 +27,27 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
   const [showOrders, setShowOrders] = useState<boolean>(true);
   //delete
-  const cakeFlavors = [
-    "German Chocolate Cake",
-    "Tres Leches (Three Milks)",
-    "Hazelnut",
-    "Vanilla Dream",
-    "Funfetti",
-    "Spiced Carrot",
-    "Chocolate Indulgence",
-    "Red Velvet",
-    "Lemon Blueberry",
-    "Lemon Raspberry",
-    "Strawberry Shortcake",
-    "Strawberry Crunch",
-    ""
-  ];
+
+  const cakeFlavors = cupcakeContent
+    .filter((item) => !item.flav.includes("square"))
+    .map((item) => {
+      return item.flav
+        .toLowerCase()
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+    });
+
+  const getCardImg = (i: number) => {
+    if (!props.cakeDetails[i]?.flavor) return "";
+
+    const ttlMatch = props.cakeDetails[i].flavor
+      .replaceAll(" ", "_") // Note: .replace(" ", "_") only replaces the first space!
+      .toLowerCase();
+    return (
+      imageUrls.find(
+        (item) => item.includes(ttlMatch) && item.includes("square")
+      ) || ""
+    );
+  };
 
   const removeCake = (i: number) => {
     if (
@@ -74,6 +93,20 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
     return hasErrors;
   };
+
+  useEffect(() => {
+    const slctdFlavString = selectedOpt!
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+    props.setCakeDetails((prevState) => {
+      if (prevState.length > 0) {
+        return prevState;
+      }
+
+      return [...prevState, { index: 0, flavor: slctdFlavString }];
+    });
+  }, []);
 
   return (
     <div className={showOrders ? "cake-orders mb-6" : "cake-orders mb-120"}>
@@ -186,7 +219,10 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
             )}
 
             {i === props.editIconIndex && (
-              <>
+              <div className="order-card">
+                <div className="ord-crd-gal">
+                  <img src={getCardImg(i)}></img>
+                </div>
                 <div className="cc-cake-details" key={`details-${i}`}>
                   <div className="cc-flav-box" key={`flavbox-${i}`}>
                     <>
@@ -201,23 +237,15 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                           index={i}
                         />
 
-                        {props.errObj.length && props.errObj[i]?.flavErr ? (
-                          <div className="error-group">
-                            <p className="msg">
-                              {"Please select your cupcake flavor"}
-                            </p>
-                          </div>
-                        ) : (
-                          <p
-                            className={
-                              props.cakeDetails[i]?.flavor
-                                ? "dd-label"
-                                : " dd-label dd-label-hidden"
-                            }
-                          >
-                            {"Cupcake Flavor*"}
-                          </p>
-                        )}
+                        <p
+                          className={
+                            props.cakeDetails[i]?.flavor
+                              ? "dd-label"
+                              : " dd-label dd-label-hidden"
+                          }
+                        >
+                          {"Cupcake Flavor*"}
+                        </p>
                       </div>
 
                       {flavMenuToggle === i && (
@@ -309,7 +337,7 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                     </div>
                   </div>
                 </div>
-              </>
+              </div>
             )}
           </React.Fragment>
         ))}

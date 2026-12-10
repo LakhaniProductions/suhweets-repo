@@ -150,6 +150,7 @@ const Dropdown1 = (props: DropdownProps1) => {
   useEffect(() => {
     const dropdownRef = props.ddRefs.current[props.menuToggle];
     const activeOptionIndex = props.activeIndex[`cake${props.menuToggle}`];
+    console.log(activeOptionIndex);
 
     // Ensure both the dropdown and the active option index are valid
     if (dropdownRef && activeOptionIndex !== undefined) {
@@ -176,7 +177,6 @@ const Dropdown1 = (props: DropdownProps1) => {
         }
       }
     }
-    // }, [props.menuToggle, props.activeIndex, ddHeight]);
   }, [props.menuToggle, props.activeIndex]);
 
   useEffect(() => {
@@ -202,27 +202,13 @@ const Dropdown1 = (props: DropdownProps1) => {
     }
   }, [props.menuToggle, props.ddRefs]);
 
-  // useEffect(() => {
-  //   const dDown = props.ddRefs.current[props.index]!.getBoundingClientRect();
-  //   const form = props.formPanelRef.current!.getBoundingClientRect();
-  //   const ddBottom = dDown.bottom;
-  //   const formBottom = form.bottom;
-  //   const isDropCutoff = ddBottom > formBottom;
-  //   const difference = ddBottom - formBottom;
-  //   if (isDropCutoff && dDown.height > difference) {
-  //     setDdHeight(dDown.height - difference);
-  //   }
-  // }, [props.menuToggle, props.formPanelRef.current, props.formCoords]);
-
   return (
     <ul
       className={`dropdown ${props.ddClass}`}
       style={{
-        // top: getDropdownTopValue(props.index),
         width: `${
           props.selectRefs!.current[props.index]?.getBoundingClientRect().width
         }px`
-        // ...(ddHeight !== 0 && { height: `${ddHeight}px` })
       }}
       ref={(el) => {
         props.ddRefs.current[props.index] = el;

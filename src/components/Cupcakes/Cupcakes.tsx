@@ -1,4 +1,4 @@
-import { Ref, useContext, useEffect, useRef } from "react";
+import { Ref, useContext, useEffect } from "react";
 import { SignatureProps } from "./SignatureProps.type";
 import MenuContext from "../../context/HamburgerMenuContext";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
@@ -20,7 +20,7 @@ const Cupcakes = (props: SignatureProps) => {
   const bcrumbData = [
     { url: "/", linkText: "Home" },
     { url: "", linkText: "Cupcakes" },
-    { url: "/cupcake-form", linkText: "Order form" }
+    { url: "/cupcake-for", linkText: "" }
   ];
 
   const txtPanelData = {
@@ -28,9 +28,6 @@ const Cupcakes = (props: SignatureProps) => {
     h1: "cupcakes",
     h2: "our"
   };
-
-  const menu = ["Available daily", "Pre-order"];
-  const categoriesRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     props.setMenuFade({
@@ -49,13 +46,8 @@ const Cupcakes = (props: SignatureProps) => {
         <HamburgerMenu setMenuFade={props.setMenuFade} />
       </MenuContext.Provider>
       <div className={`signature-content`}>
-        <StickyDiv
-          bcrumbData={bcrumbData}
-          txtPanelData={txtPanelData}
-          pageNavMenu={menu}
-          catRefs={categoriesRefs}
-        />
-        <SignatureContent catRefs={categoriesRefs} />
+        <StickyDiv bcrumbData={bcrumbData} txtPanelData={txtPanelData} />
+        <SignatureContent />
       </div>
       <Footer />
     </section>

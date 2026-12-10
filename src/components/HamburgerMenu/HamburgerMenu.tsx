@@ -112,37 +112,11 @@ const HamburgerMenu = (props: HamburgerMenuProps) => {
             <Link to="/signature-cakes">
               <li className="nav-heading">Signature</li>
             </Link>
-            {/* <div className="int-links-box">
-              <Link to="/signature-cakes/6-inch">
-                <li className="int-link">6" Cakes</li>
-              </Link>
-              <Link to="/signature-cakes/8-inch">
-                <li className="int-link">8" Cakes</li>
-              </Link>
-              <Link to="/signature-cakes/10-inch">
-                <li className="int-link">10" Cakes</li>
-              </Link>
-
-              <Link to="/signature-form">
-                <li className="int-link">Order form</li>
-              </Link>
-            </div> */}
           </div>
           <div className="link-box">
-            <Link to="/cupcakes/daily">
+            <Link to="/cupcakes/">
               <li className="nav-heading">Cupcakes</li>
             </Link>
-            <div className="int-links-box">
-              <Link to="/cupcakes/daily">
-                <li className="int-link">Available Daily</li>
-              </Link>
-              <Link to="/cupcakes/pre-order">
-                <li className="int-link">Pre-Order</li>
-              </Link>
-              <Link to="/cupcake-form">
-                <li className="int-link">Order form</li>
-              </Link>
-            </div>
           </div>
         </ul>
       </div>

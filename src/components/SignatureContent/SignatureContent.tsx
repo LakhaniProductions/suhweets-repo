@@ -1,119 +1,26 @@
 import { useEffect, useState } from "react";
-import { SignatureContentProps } from "./SignatureContentProps.type";
 
 import { Link, useLocation } from "react-router-dom";
-import { DESIGN_CONT } from "../../shared/constants/constants";
+import { CC_CONT, DESIGN_CONT } from "../../shared/constants/constants";
 
-const SignatureContent = (props: SignatureContentProps) => {
+const SignatureContent = () => {
   const location = useLocation();
 
-  const flavorImages = Object.values(
-    import.meta.glob("../../img/signaturecakes/*.{png,jpg,jpeg}", {
-      eager: true,
-      as: "url"
-    })
-  );
-  // console.log(flavorImages);
   const signatureContent = DESIGN_CONT;
-  const cupcakeContent = [
-    {
-      category: "daily",
-      flav: "tres leches (three milks)",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "Vanilla cake soaked in sweetened condensed milk, evaporated milk, and whole milk."
-    },
-    {
-      category: "daily",
-      flav: "hazelnut",
-      img: flavorImages.find((img) => img.includes("strawberry")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("strawberry-small")),
-      p: "your choice of rich vanilla or chocolate cake layers with hazelnut ganache"
-    },
-    {
-      category: "daily",
-      flav: "vanilla dream",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "adf"
-    },
-    {
-      category: "daily",
-      flav: "funfetti",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "adf"
-    },
-    {
-      category: "daily",
-      flav: "spiced carrot",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "adf"
-    },
-    {
-      category: "daily",
-      flav: "german chocolate",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small"))
-    },
-    {
-      category: "pre-order",
-      flav: "chocolate delight",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "adf"
-    },
-    {
-      category: "pre-order",
-      flav: "Red Velvet",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "adf"
-    },
-    {
-      category: "pre-order",
-      flav: "lemon raspberry",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "lemon raspberry cake with vanilla cream cheese"
-    },
-    {
-      category: "pre-order",
-      flav: "strawberry shortcake",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "vanilla cake with whipped cream and fresh strawberries"
-    },
-    {
-      category: "pre-order",
-      flav: "strawberry crunch",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "strawberry and vanilla cake layers with strawberry cream cheese and strawberry shortbread crunchies"
-    },
-    {
-      category: "pre-order",
-      flav: "strawberry delight",
-      img: flavorImages.find((img) => img.includes("chocolate")),
-      lsImg: flavorImages.find((img) => img.includes("one-col")),
-      bgimg: flavorImages.find((img) => img.includes("chocolate-small")),
-      p: "strawberry and vanilla cake layers with strawberry cream cheese and strawberry shortbread crunchies"
-    }
+  const cupcakeContent = CC_CONT;
+  console.log(cupcakeContent);
+  const classic = [
+    "vanilla",
+    "funfetti vanilla",
+    "chocolate",
+    "chocolate vanilla",
+    "almond raspberry",
+    "cookies & cream",
+    "red velvet",
+    "chocolate peanut butter",
+    "pumpkin caramel",
+    "strawberry & cream"
   ];
-  const allCupCategories = cupcakeContent.map((item) => item.category);
-  const uniqueCupCatArr = [...new Set(allCupCategories)];
 
   const [txtPanelContent, setTxtPanelContent] = useState<Record<string, any>>();
 
@@ -134,45 +41,40 @@ const SignatureContent = (props: SignatureContentProps) => {
     <>
       {
         <div className="signature-cakes-container">
-          {location.pathname.includes("/cupcakes") &&
-            uniqueCupCatArr.map((category, i) => (
-              <div
-                className={`flavors-box ${category}`}
-                key={category}
-                ref={(el) => {
-                  props.catRefs && (props.catRefs!.current![i] = el);
-                }}
-              >
-                {cupcakeContent
-                  .sort((a, b) => {
-                    if (a.flav < b.flav) {
-                      return -1;
-                    }
-                    if (a.flav > b.flav) {
-                      return 1;
-                    }
-                    return 0;
-                  })
-                  .map((item: Record<string, any>) => {
-                    return (
-                      item.category === category && (
-                        <div className="cake-detail-card">
-                          <img src={item.lsImg} alt="" />
-                          <div className="cake-info-box">
-                            <div className="cake-heading-box">
-                              <h3>{item.flav}</h3>
-                            </div>
-                            <p>{item.p}</p>
-                            {item.category.replace("-", "") === "preorder" && (
-                              <p>Minimum: 1 Dozen</p>
-                            )}
-                          </div>
+          {location.pathname.includes("/cupcakes") && (
+            <div className={`flavors-box `}>
+              {cupcakeContent
+                .sort((a, b) => {
+                  if (a.flav < b.flav) {
+                    return -1;
+                  }
+                  if (a.flav > b.flav) {
+                    return 1;
+                  }
+                  return 0;
+                })
+                .map((item: Record<string, any>) => (
+                  <Link to={`/cupcake-form/${item.flav.replaceAll(" ", "-")}`}>
+                    <div className="cake-detail-card">
+                      <img src={item.lsImg} alt="" />
+                      <div className="cake-info-box cupcake">
+                        <div className="cake-heading-box">
+                          <h3>{item.flav}</h3>
                         </div>
-                      )
-                    );
-                  })}
-              </div>
-            ))}
+                        <div className="cc-prc-box">
+                          {classic.includes(item.flav) ? (
+                            <p>$54</p>
+                          ) : (
+                            <p>$60</p>
+                          )}
+                          <span>/dozen</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+          )}
           {location.pathname.includes("/signature-cakes") && (
             <div className="flavors-box">
               {signatureContent
@@ -194,7 +96,7 @@ const SignatureContent = (props: SignatureContentProps) => {
                       <img src={item.lsImg} alt="" />
                       <div className="cake-info-box">
                         <h3>{item.flav.replace("-", " ").split("-")[0]}</h3>
-                        {/* <p>{item.p}</p> */}
+
                         <div className="add-info">
                           <p>{txtPanelContent?.p}</p>
 
