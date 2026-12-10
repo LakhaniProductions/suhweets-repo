@@ -147,6 +147,9 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     );
 
   const { selectedOpt } = useParams();
+  const dfltDesignOpt = designOptions.findIndex(
+    (item) => item.toLowerCase() === selectedOpt
+  );
 
   const modules = import.meta.glob(
     "/public/signaturecakes/design/*.{png,jpg,jpeg,svg}",
@@ -316,6 +319,10 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
 
       return [...prevState, { index: 0, design: slctdDesString }];
     });
+  }, []);
+
+  useEffect(() => {
+    setActiveDesignIndex(dfltDesignOpt);
   }, []);
 
   useEffect(() => {
