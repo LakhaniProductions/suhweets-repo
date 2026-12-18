@@ -17,10 +17,12 @@
 
 .ins-bg {
   width: 100dvw;
-  min-height: 26rem;
+  min-height: 27.4rem;
   background-color: white;
   left: 0;
   z-index: 3;
+  position: absolute;
+  top: 10.1rem;
 }
 
 .add-btn-group {
@@ -90,6 +92,7 @@
 .cc-cake-details {
   margin-bottom: 2.4rem;
   flex-direction: column;
+  align-self: center;
 }
 
 .cake-details,
@@ -102,7 +105,6 @@
 .order-card {
   display: flex;
   box-shadow: 4px 8px 20px 0.1px #485d644a;
-  margin: 2.4rem;
   border-radius: 40px;
   background-color: #abeeff59;
 }
@@ -125,6 +127,9 @@
   margin: 2.4rem 0 0 2.4rem;
 }
 
+.order-card.cupC img {
+  margin: 2.4rem 0 2.4rem 2.4rem;
+}
 .order-card .sig-thumbs img {
   width: 6rem;
   height: 100%;
@@ -159,6 +164,7 @@
 .cc-flav-box,
 .cc-qt-box {
   display: flex;
+  flex-direction: column;
 }
 
 /* .cc-flav-box {
@@ -170,6 +176,7 @@
 } */
 .cc-flav-slct {
   width: 100%;
+  height: 13.7rem;
 }
 
 .addCost {
@@ -544,7 +551,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 
   .ins-col {
-    margin-top: 16.5rem;
+    margin-top: 10.8rem;
   }
 
   .ins-exp {
@@ -553,7 +560,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   .ins-box .ins-exp-btn {
     display: inline-block;
-    margin-left: 1.2rem;
+    margin-left: 0.8rem;
     font-size: 3.2rem;
   }
 }
@@ -616,7 +623,43 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 890px) {
+  .form-panel.sig-form-panel {
+    margin-top: 1.2rem;
+  }
+
+  .order-card img {
+    width: 85%;
+  }
+  .sig-thumbs {
+    width: 15%;
+  }
+
+  .order-card .sig-thumbs .act-thumb {
+    width: 7.5rem;
+    opacity: 1;
+    cursor: default;
+  }
+
+  .order-card .sig-thumbs img {
+    height: unset;
+    width: 5rem;
+  }
+
+  .ins-bg {
+    min-height: 29.2rem;
+
+    top: 7.7rem;
+  }
+}
+
+@media (max-width: 825px) {
+  .dd-btn {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 750px) {
   .ord-crd-gal {
     width: 100%;
     display: flex;
@@ -624,8 +667,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 
   .order-card img {
-    width: calc(100% - 9.6rem);
-    margin: 4.8rem;
+    width: calc(100% - 4.8rem);
+    margin: 2.4rem;
   }
   .sig-thumbs {
     flex-direction: row;
@@ -649,21 +692,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     padding: 2.4rem;
   }
 }
-@media (max-width: 825px) {
-  .dd-btn {
-    font-size: 2.8rem;
-  }
-}
 
-@media (max-width: 800px) {
-  .order-card {
-    margin: 2.4rem 0;
-  }
-  .order-card img {
-    width: calc(100% - 4.8rem);
-    margin: 2.4rem;
-  }
-}
 @media (max-width: 660px) {
   .signature-event-details {
     flex-direction: column;
@@ -722,16 +751,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     justify-content: unset;
     column-gap: 2.4rem;
   }
-  /* 
-  .ord-exp.rotate-up {
-    transform: translateY(-4px) translateX(6px) rotate(90deg);
-  } */
 
   .details-box p {
     font-size: 2rem;
   }
 }
 @media (max-width: 480px) {
+  .ins-bg {
+    min-height: 26rem;
+
+    top: 6.7rem;
+  }
   .ins-box .ins-exp-btn {
     font-size: 2.8rem;
   }
@@ -754,7 +784,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 
   .ins-col {
-    margin-top: 11rem;
+    margin-top: 4.4rem;
   }
 
   .signature-event-details {
@@ -841,6 +871,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .heading-box {
     flex-direction: column;
     align-items: start;
+  }
+
+  .signature-form .sticky-div .txt-panel p {
+    font-size: 1.6rem;
   }
 }
 

@@ -21,8 +21,7 @@ const Signature = (props: SignatureProps) => {
   //sticky div content
   const bcrumbData = [
     { url: "/", linkText: "Home" },
-    { url: "", linkText: "Signature cakes" },
-    { url: "", linkText: "" }
+    { url: "", linkText: "Signature cakes" }
   ];
 
   const txtPanelData = {

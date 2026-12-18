@@ -133,6 +133,15 @@
     margin-bottom: 0;
   }
 
+  .dis-scroll .sticky-div .md-stky-head .txt-panel {
+    margin-bottom: 0;
+    margin-top: 0;
+  }
+
+  .dis-scroll .sticky-div {
+    margin-top: 2.4rem;
+  }
+
   .sticky-div .txt-panel {
     margin-bottom: 1.2rem;
   }
@@ -151,6 +160,11 @@
   }
   .md-stky-nav-con {
     margin: 1.8rem 0 2.4rem 0;
+  }
+
+  .md-stky-nav-con.ord-frm {
+    margin: 0;
+    display: none;
   }
 
   .md-stky-nav-con div h4 {
@@ -180,6 +194,13 @@
 @media (max-width: 890px) {
   .sticky-div {
     top: 0rem;
+  }
+  .signature-form .sticky-div .md-stky-head .bread-crumb-container {
+    margin: 0;
+  }
+
+  .sticky-div .md-stky-head .txt-panel {
+    margin: 0;
   }
 }
 @media (max-width: 768px) {

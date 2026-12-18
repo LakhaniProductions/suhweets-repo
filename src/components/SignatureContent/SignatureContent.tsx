@@ -44,6 +44,7 @@ const SignatureContent = () => {
           {location.pathname.includes("/cupcakes") && (
             <div className={`flavors-box `}>
               {cupcakeContent
+                .filter((item) => !item.flav.includes("square"))
                 .sort((a, b) => {
                   if (a.flav < b.flav) {
                     return -1;

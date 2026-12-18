@@ -31,11 +31,16 @@ const SelectBtn = (props: SelectBtnProps) => {
       );
     };
 
-    if (checkError("flavErr", "flavor") || checkError("sizeErr", "size")) {
+    if (
+      checkError("flavErr", "flavor") ||
+      checkError("sizeErr", "size") ||
+      checkError("quantityErr", "quantity")
+    ) {
       return true;
     } else {
       return false;
     }
+    console.log(props.err);
   }, [props.err]);
 
   return (

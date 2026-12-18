@@ -15,7 +15,7 @@ import "./signatureform.css";
 import axios from "axios";
 import Dropdown from "./Dropdown";
 import { stringToDate } from "../../shared/utility";
-import { PHONE_NUMBER } from "../../shared/constants/constants";
+import { CC_CONT, PHONE_NUMBER } from "../../shared/constants/constants";
 import CakeDetailsGroup from "./CakeDetailsGroup";
 import CupcakeDetailsGroup from "../CupcakeForm/CupcakeDetailsGroup";
 import ThankYou from "../ThankYou/ThankYou";
@@ -72,9 +72,19 @@ const SignatureForm = (props: SignatureFormProps) => {
       index: number;
       flavor?: string;
       size?: string;
-      quantity?: number;
+      quantity?: string;
     }>
   >([]);
+  const cupcakeContent = CC_CONT;
+
+  const cakeFlavors = cupcakeContent
+    .filter((item) => !item.flav.includes("square"))
+    .map((item) => {
+      return item.flav
+        .toLowerCase()
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+    });
+
   const [editIconIndex, setEditIconIndex] = useState<null | number>(0);
 
   const [allNameErrs, setAllNameErrors] = useState<boolean>(false);
@@ -113,7 +123,8 @@ const SignatureForm = (props: SignatureFormProps) => {
     "Instructions",
     "1.) Please fill out the order form.",
     "2.) Check your email for the order invoice.",
-    "3.) Confirm your order by completing invoice."
+    "3.) Confirm your order by completing invoice.",
+    " Please note: Available for pickup only."
   ];
 
   const [isInsVis, setIsInsVis] = useState<boolean>(false);
@@ -159,6 +170,23 @@ const SignatureForm = (props: SignatureFormProps) => {
       }
     ]);
     setEditIconIndex(+cakeDetails[cakeDetails.length - 1].index + 1);
+  };
+
+  const handleAddCupCake = (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+  ) => {
+    e.preventDefault();
+    cakeDetailsCheck() &&
+      setCakeOrderCountArr((prevState) => [
+        ...prevState,
+        cakeOrderCountArr.length
+      ]);
+
+    setCupcakeDetails((prevState) => [
+      ...prevState,
+      { index: cakeOrderCountArr.length, flavor: cakeFlavors[0] }
+    ]);
+    setEditIconIndex(+cupcakeDetails[cupcakeDetails.length - 1].index + 1);
   };
 
   const cakeDetailsCheck = () => {
@@ -371,6 +399,29 @@ const SignatureForm = (props: SignatureFormProps) => {
               }
 
               if (dataObjKey in item) {
+                if (dataObjKey === "quantity" && dataSRC[i][dataObjKey]) {
+                  //yes has qty
+                  if (dataSRC.length > 1) {
+                    // yes more than one cupcake
+                    updatedItem.quantityErr = false;
+                    updatedItem.minErr = false;
+                  } else {
+                    //only one cupcake in order
+                    if (dataSRC[i][dataObjKey] === "1 Dozen") {
+                      updatedItem.quantityErr = false;
+                      updatedItem.minErr = true;
+                    } else {
+                      updatedItem.quantityErr = false;
+                      updatedItem.minErr = false;
+                    }
+                  }
+                } else if (
+                  dataObjKey === "quantity" &&
+                  !dataSRC[i][dataObjKey]
+                ) {
+                  updatedItem.quantityErr = true;
+                }
+
                 updatedItem[errKey] = false;
               } else {
                 updatedItem[errKey] = true;
@@ -386,6 +437,7 @@ const SignatureForm = (props: SignatureFormProps) => {
         orderFieldErrs(cakeDetails, "size", "sizeErr");
       } else {
         orderFieldErrs(cupcakeDetails, "quantity", "quantityErr");
+        // orderFieldErrs(cupcakeDetails, "min", "minErr");
       }
     }
   };
@@ -494,15 +546,46 @@ const SignatureForm = (props: SignatureFormProps) => {
         item?.value === "" ? setEmptyQuantity(true) : setEmptyQuantity(false)
       );
 
-      updatedItem = errObj.map((item, i) => {
-        if (cupcakeDetails[i]?.flavor && !cupcakeDetails[i]?.quantity) {
-          return { ...item, flavErr: false, quantityErr: true };
-        } else if (!cupcakeDetails[i]?.flavor && cupcakeDetails[i]?.quantity) {
-          return { ...item, quantityErr: false, flavErr: true };
-        } else {
-          return { quantityErr: false, flavErr: false };
+      // for every item in cupcake detail is there a quantity?
+      {
+        /******/
+      }
+
+      //yes
+      //is cupcake length more than 1
+      //yes
+      //qtyErr:false, minErr: false
+      // no
+      // is qty less than 2 dozen
+      // yes
+      //qtyErr:false, minErr:true
+      //no
+      //qtyErr:false, minErr:false
+
+      {
+        /******/
+      }
+      //no
+      // qtyErr:true,
+      //no
+
+      updatedItem = cupcakeDetails.map((item, i) => {
+        const prevErr = errObj[i];
+        if (!prevErr) {
+          return { flavErr: false, quantityErr: false, minErr: false };
         }
-        return item;
+
+        const hasFlavor = Boolean(item.flavor);
+        const hasQty = Boolean(item.quantity);
+        const hasMinErr =
+          hasQty && cupcakeDetails.length === 1 && item.quantity === "1 Dozen";
+
+        return {
+          ...prevErr,
+          flavErr: prevErr.flavErr ? !hasFlavor : false,
+          quantityErr: prevErr.quantityErr ? !hasQty : false,
+          minErr: hasMinErr
+        };
       });
     }
     setErrObj(updatedItem);
@@ -595,19 +678,7 @@ const SignatureForm = (props: SignatureFormProps) => {
                           : "add-cake-btn-disabled"
                       }
                       onClick={(e) => {
-                        e.preventDefault();
-                        cakeDetailsCheck() &&
-                          setCakeOrderCountArr((prevState) => [
-                            ...prevState,
-                            cakeOrderCountArr.length
-                          ]);
-                        setCupcakeDetails((prevState) => [
-                          ...prevState,
-                          { index: cakeOrderCountArr.length }
-                        ]);
-                        setEditIconIndex(
-                          +cupcakeDetails[cupcakeDetails.length - 1].index + 1
-                        );
+                        handleAddCupCake(e);
                       }}
                     >
                       <span>&#x2b;</span>

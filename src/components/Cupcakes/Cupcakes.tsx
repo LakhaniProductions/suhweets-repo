@@ -19,8 +19,7 @@ const Cupcakes = (props: SignatureProps) => {
   const cupcakeRef: Ref<HTMLElement | any> = globalContext.containerRef;
   const bcrumbData = [
     { url: "/", linkText: "Home" },
-    { url: "", linkText: "Cupcakes" },
-    { url: "/cupcake-for", linkText: "" }
+    { url: "", linkText: "Cupcakes" }
   ];
 
   const txtPanelData = {

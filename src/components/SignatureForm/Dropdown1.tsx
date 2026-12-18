@@ -150,8 +150,6 @@ const Dropdown1 = (props: DropdownProps1) => {
   useEffect(() => {
     const dropdownRef = props.ddRefs.current[props.menuToggle];
     const activeOptionIndex = props.activeIndex[`cake${props.menuToggle}`];
-    console.log(activeOptionIndex);
-
     // Ensure both the dropdown and the active option index are valid
     if (dropdownRef && activeOptionIndex !== undefined) {
       const activeOptionRef = props.optionRefs.current[activeOptionIndex];

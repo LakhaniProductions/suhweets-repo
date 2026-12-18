@@ -18,12 +18,17 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
   );
 
   const flavDDRefs = useRef<Array<HTMLElement | null>>([]);
+  const qtyDDRefs = useRef<Array<HTMLElement | null>>([]);
   const flavOptionRefs = useRef<Array<HTMLElement | null>>([]);
+  const qtyOptionRefs = useRef<Array<HTMLElement | null>>([]);
   const [flavMenuToggle, setFlavMenuToggle] = useState<null | number>(null);
-
+  const [qtyMenuToggle, setQtyMenuToggle] = useState<null | number>(null);
   const [activeFlavIndex, setActiveFlavIndex] = useState<
     Record<string, number>
   >({});
+  const [activeQtyIndex, setActiveQtyIndex] = useState<Record<string, number>>(
+    {}
+  );
 
   const [showOrders, setShowOrders] = useState<boolean>(true);
   //delete
@@ -36,11 +41,14 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
         .replace(/\b\w/g, (char) => char.toUpperCase());
     });
 
+  const count = 10;
+  const qtOpts = Array.from({ length: count }, (_, i) => `${i + 1} Dozen`);
+
   const getCardImg = (i: number) => {
     if (!props.cakeDetails[i]?.flavor) return "";
 
     const ttlMatch = props.cakeDetails[i].flavor
-      .replaceAll(" ", "_") // Note: .replace(" ", "_") only replaces the first space!
+      .replaceAll(" ", "_")
       .toLowerCase();
     return (
       imageUrls.find(
@@ -70,30 +78,67 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
   };
 
   const getCakePrice = (i: number) => {
-    const cupCakePrice = 4.5;
-    if (props.cakeDetails[i].quantity) {
-      if (props.cakeDetails[i].quantity < 6) {
-        return props.cakeDetails[i].quantity * cupCakePrice;
-      } else if (
-        props.cakeDetails[i].quantity >= 6 &&
-        props.cakeDetails[i].quantity < 12
-      ) {
-        return props.cakeDetails[i].quantity * cupCakePrice - 1.5;
-      } else {
-        return props.cakeDetails[i].quantity * cupCakePrice - 3;
-      }
-    } else {
-      return;
-    }
+    if (!props.cakeDetails[i].quantity) return;
+
+    const classic = [
+      "vanilla",
+      "funfetti vanilla",
+      "chocolate",
+      "chocolate vanilla",
+      "almond raspberry",
+      "cookies & cream",
+      "red velvet",
+      "chocolate peanut butter",
+      "pumpkin caramel",
+      "strawberry & cream"
+    ];
+
+    let cost;
+    const numOfDz = Number(
+      props.cakeDetails[i]?.quantity?.match(/\d+/)?.[0] || 0
+    );
+    classic.includes(props.cakeDetails[i].flavor.toLowerCase())
+      ? (cost = 54)
+      : (cost = 60);
+
+    const preTax = numOfDz * cost;
+    const taxAmt = preTax * 0.01;
+    const total = preTax + taxAmt;
+
+    return total;
   };
   const getErrors = () => {
     const hasErrors = props.errObj.some(
-      (item) => item.flavErr || item.quantityErr
+      (item) => item.flavErr || item.quantityErr || item.minErr
     );
-
     return hasErrors;
   };
 
+  const getQtyErr = (i: number) => {
+    const currentErr = props.errObj[i];
+    if (!currentErr) return null;
+
+    if (currentErr.quantityErr) {
+      return (
+        <div className="error-group">
+          <p className="msg">Please select quantity needed</p>
+        </div>
+      );
+    }
+
+    if (currentErr.minErr) {
+      return (
+        <div className="error-group">
+          <p className="msg">
+            2 dozen minimum—add another dozen in a different flavor, or change
+            this one to 2+ dozen
+          </p>
+        </div>
+      );
+    }
+
+    return null;
+  };
   useEffect(() => {
     const slctdFlavString = selectedOpt!
       .split("-")
@@ -165,7 +210,6 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                   >
                     <div className="price-box">
                       {getCakePrice(i) && <span>{`$${getCakePrice(i)}`}</span>}
-                      {getCakePrice(i) && <span>+ tax</span>}
                     </div>
                     <span title="Edit" className="icon-pencil edit-btn"></span>
                     <span
@@ -219,7 +263,7 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
             )}
 
             {i === props.editIconIndex && (
-              <div className="order-card">
+              <div className="order-card cupC">
                 <div className="ord-crd-gal">
                   <img src={getCardImg(i)}></img>
                 </div>
@@ -270,71 +314,50 @@ const CupcakeDetailsGroup = (props: CakeDetailsGroupProps) => {
                   </div>
 
                   <div className="cc-qt-box">
-                    <div className="input-label-box">
-                      <input
-                        ref={(el) => {
-                          props.quantitySelectRefs!.current[i] = el;
-                        }}
-                        type="text"
+                    <SelectBtn
+                      err={props.errObj}
+                      cakeDetails={props.cakeDetails}
+                      refs={props.quantitySelectRefs}
+                      menuToggle={qtyMenuToggle}
+                      setMenuToggle={setQtyMenuToggle}
+                      defaultVal={"Quantity Needed *"}
+                      index={i}
+                    />
+                    {props.errObj.length ? (
+                      // <div className="error-group">
+                      //   <p className="msg">{"Please select quantity needed"}</p>
+                      // </div>
+                      getQtyErr(i)
+                    ) : (
+                      <p
                         className={
-                          props.errObj[i]?.quantityErr
-                            ? "form-input err-border"
-                            : "form-input"
+                          props.cakeDetails[i]?.quantity
+                            ? "dd-label"
+                            : " dd-label dd-label-hidden"
                         }
-                        placeholder={"Quantity Needed*"}
-                        value={props.cakeDetails[i]?.quantity}
-                        id="quantity"
-                        onChange={(e) => {
-                          props.setCakeDetails((prevState) => {
-                            const updatedDetails = prevState.map(
-                              (item, index) => {
-                                if (index === i) {
-                                  // Update the existing item
-                                  return {
-                                    ...item,
-                                    quantity: +e.target.value
-                                  };
-                                } else {
-                                  // Return item as is
-                                  return item;
-                                }
-                              }
-                            );
+                      >
+                        {"Cupcake Flavor*"}
+                      </p>
+                    )}
 
-                            // Add a new item if it doesn't exist
-                            if (
-                              !updatedDetails.find((item) => item.index === i)
-                            ) {
-                              updatedDetails.push({
-                                index: i,
-                                quantity: +e.target.value
-                              });
-                            }
-
-                            return updatedDetails;
-                          });
-                        }}
-                        required
-                      />
-
-                      {props.errObj.length && props.errObj[i]?.quantityErr ? (
-                        <div className="error-group">
-                          <p className="msg">
-                            {"Please enter quantity needed"}
-                          </p>
-                        </div>
-                      ) : (
-                        <p
-                          className={
-                            props.cakeDetails[i]?.quantity
-                              ? "dd-label"
-                              : " dd-label dd-label-hidden"
-                          }
-                        >
-                          {"Quantity Needed*"}
-                        </p>
-                      )}
-                    </div>
+                    {qtyMenuToggle === i && (
+                      <>
+                        <Dropdown1
+                          selectRefs={props.quantitySelectRefs}
+                          ddRefs={qtyDDRefs}
+                          menuToggle={qtyMenuToggle}
+                          setMenuToggle={setQtyMenuToggle}
+                          menuOptions={qtOpts}
+                          activeIndex={activeQtyIndex}
+                          setActiveIndex={setActiveQtyIndex}
+                          optionRefs={qtyOptionRefs}
+                          ddClass={"cc-quantity"}
+                          setCakeDetails={props.setCakeDetails}
+                          cakeDetails={props.cakeDetails}
+                          index={i}
+                        />
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

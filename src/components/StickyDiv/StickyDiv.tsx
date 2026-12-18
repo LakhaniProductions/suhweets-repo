@@ -137,18 +137,24 @@ const StickyDiv = (props: StickyDivProps) => {
         />
       </div>
 
-      {!notSigOrdForm && (
+      {/* {!notSigOrdForm && (
         <span className="sig-disc">
           Please note: Our cakes are available for pickup only.
         </span>
-      )}
+      )} */}
       {!notCcakeForm && (
         <span className="sig-disc">
           Please note: Our cupcakes are available for pickup only.
         </span>
       )}
 
-      <div className="md-stky-nav-con">
+      <div
+        className={
+          !notSigOrdForm || !notCcakeForm
+            ? "md-stky-nav-con ord-frm"
+            : "md-stky-nav-con"
+        }
+      >
         {props.pageNavMenu && (
           <div className="frst-fil">
             {notSigOrdForm && notCcakeForm && getFilterTitle() && (

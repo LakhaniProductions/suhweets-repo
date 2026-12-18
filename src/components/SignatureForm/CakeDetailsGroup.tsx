@@ -226,8 +226,9 @@ const CakeDetailsGroup = (props: CakeDetailsGroupProps) => {
     return +finalPrice.toFixed(2);
   };
   const getErrors = () => {
+    console.log(props.errObj);
     const hasErrors = props.errObj.some((item) => item.flavErr || item.sizeErr);
-
+    console.log(hasErrors);
     return hasErrors;
   };
 
